@@ -37,9 +37,28 @@
       html { background: #0b0e17; }
       html[data-theme="light"] { background: #f6f4ef; }
     </style>
+    <style>
+      /* In the HTML for crawlers and readers without JavaScript; the app replaces it at start.
+         It waits a moment before it shows, so a normal load never flashes it. */
+      .boot-intro { max-width: 34rem; margin: 0; padding: 1.5rem; font-size: 0.875rem; line-height: 1.6; color: var(--dim); animation: boot-intro-in 0s 1.5s both !important; }
+      .boot-intro h1 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--text); }
+      .boot-intro p { margin: 0 0 0.75rem; }
+      .boot-intro ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
+      .boot-intro a { color: inherit; text-decoration: underline; }
+      @keyframes boot-intro-in { from { visibility: hidden; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="boot-intro">
+        <h1>Drop anything. Get a dashboard.</h1>
+        <p>BI Everything turns any file into a business-intelligence dashboard, for anyone who wants to see what is in it: CSV, Excel, PDF, images, audio, video, ZIP archives and more.</p>
+        <p>The result downloads as one HTML file. Everything runs in this tab: no upload, no account, no tracking.</p>
+        <ul>
+          <li><a href="https://pixel-cursor.com" target="_blank" rel="noopener noreferrer">A PixelCursor app</a></li>
+        </ul>
+      </main>
+    </div>
     <noscript>BI Everything needs JavaScript: it analyses your files right in the browser.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

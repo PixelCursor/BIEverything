@@ -8,7 +8,9 @@ const HOST = "https://everybi.pixel-cursor.com";
 describe("public site files", () => {
   it("point every absolute URL at the one production host", () => {
     for (const f of ["index.html", "public/robots.txt", "public/sitemap.xml"]) {
-      const hosts = read(f).match(/https:\/\/[a-z.-]*pixel-cursor\.com/g) || [];
+      // The page's own addresses. The intro in index.html also links to the brand site, as the landing footer does.
+      const own = read(f).replaceAll('<a href="https://pixel-cursor.com"', "<a");
+      const hosts = own.match(/https:\/\/[a-z.-]*pixel-cursor\.com/g) || [];
       expect(hosts.length, f).toBeGreaterThan(0);
       expect(new Set(hosts), f).toEqual(new Set([HOST]));
     }
